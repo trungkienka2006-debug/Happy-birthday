@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc mừng sinh nhật Nhung 💖</title>
+
+<!-- Font đẹp & nhẹ -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top left, #ff8cf7, #b57eff, #8ec5fc);
+    font-family: 'Pacifico', cursive;
+    color: white;
+    text-align: center;
+    perspective: 1000px;
+  }
+
+  h1, h2, h3 {
+    position: absolute;
+    animation: fadeIn 2s ease-in-out forwards;
+    opacity: 0;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff80ff, 0 0 40px #ff33cc;
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+
+  h1 { font-size: 2.8em; top: 35%; animation-delay: 0.5s; }
+  h2 { font-size: 2.3em; top: 50%; animation-delay: 4s; }
+  h3 { font-size: 2.2em; top: 65%; animation-delay: 7s; }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: rotateY(90deg) scale(0.8); }
+    50% { opacity: 1; transform: rotateY(-10deg) scale(1.1); }
+    100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+  }
+
+  /* Hiệu ứng tim bay */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #ff77ff, #ff0080);
+    transform: rotate(45deg);
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+  .heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #ff77ff, #ff0080);
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: -10px; top: 0; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.5) rotate(45deg); opacity: 0.9; }
+    100% { transform: translateY(-800px) scale(1.2) rotate(45deg); opacity: 0; }
+  }
+
+  /* Bong bóng */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    animation: rise 10s linear infinite;
+  }
+  @keyframes rise {
+    from { transform: translateY(100vh) scale(0.8); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  /* Pháo hoa */
+  canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<h1>🎉 Chúc mừng sinh nhật người đẹp nhé 💖</h1>
+<h2>✨ Chúc Nhung tuổi mới luôn vui vẻ, thành công và hạnh phúc 🌸</h2>
+<h3>🌈 Mọi điều tốt đẹp sẽ đến với Nhung nhé 🎂</h3>
+
+<script>
+/* Tim bay ngẫu nhiên */
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.top = '100vh';
+  heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+/* Bong bóng */
+for (let i = 0; i < 25; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 40 + 10;
+  b.style.width = b.style.height = size + 'px';
+  b.style.left = Math.random() * 100 + '%';
+  b.style.animationDuration = (5 + Math.random() * 5) + 's';
+  b.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(b);
+}
+
+/* Pháo hoa đơn giản */
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+window.addEventListener('resize', () => {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+});
+let particles = [];
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.5;
+  const color = `hsl(${Math.random() * 360},100%,70%)`;
+  for (let i = 0; i < 30; i++) {
+    particles.push({
+      x, y,
+      angle: Math.random() * 2 * Math.PI,
+      speed: Math.random() * 5 + 2,
+      life: 100,
+      color
+    });
+  }
+}
+function animate() {
+  requestAnimationFrame(animate);
+  ctx.fillStyle = "rgba(0,0,0,0.15)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p, i) => {
+    p.x += Math.cos(p.angle) * p.speed;
+    p.y += Math.sin(p.angle) * p.speed + 0.5;
+    p.life -= 1;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI*2);
+    ctx.fill();
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+}
+setInterval(createFirework, 1000);
+animate();
+</script>
+
+</body>
+</html>
